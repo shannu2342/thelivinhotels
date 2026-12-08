@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { contact, footerLinks, telHref } from "../data/site";
 import { Icon } from "./Icon";
+import { asset } from "../lib/asset";
 
 export function Footer() {
   return (
@@ -8,7 +9,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
           <div className="sm:col-span-2 lg:col-span-1">
-            <img src="/brand/logo-taupe.svg" alt="The Livin" width={120} height={128} loading="lazy" className="h-28 w-auto" />
+            <img src={asset("/brand/logo-taupe.svg")} alt="The Livin" width={120} height={128} loading="lazy" className="h-28 w-auto" />
             <p className="mt-7 max-w-sm text-sm leading-relaxed text-taupe/75">
               Boutique hotels for the modern business traveller — pristine accommodation and top-tier service in
               Hyderabad’s corporate epicentres. Embrace a blend of luxury and functionality at The Livin.

@@ -1,4 +1,5 @@
 import { LivinMark } from "./LivinMark";
+import { asset } from "../lib/asset";
 
 const variantColor = { white: "text-cream", taupe: "text-taupe", gold: "text-gold-light" } as const;
 
@@ -30,7 +31,7 @@ export function BrandLockup({
             <div className="text-4xl font-semibold uppercase leading-[0.85] tracking-[0.18em] sm:text-5xl">Livin</div>
           </div>
         ) : (
-          <img src={wordmark} alt="The Livin" width={131} height={40} className={wordmarkClassName} />
+          <img src={asset(wordmark)} alt="The Livin" width={131} height={40} className={wordmarkClassName} />
         )}
         {showJubilee && (
           <div

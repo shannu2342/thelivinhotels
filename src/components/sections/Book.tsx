@@ -3,6 +3,7 @@ import { contact, telHref } from "../../data/site";
 import { Icon } from "../Icon";
 import { Reveal } from "../Reveal";
 import { SiteImage } from "../SiteImage";
+import { asset } from "../../lib/asset";
 
 export function Book() {
   return (
@@ -17,7 +18,7 @@ export function Book() {
       <div className="relative mx-auto max-w-4xl px-5 py-28 text-center sm:px-8 sm:py-36">
         <Reveal>
           <img
-            src="/brand/mark-taupe.svg"
+            src={asset("/brand/mark-taupe.svg")}
             alt=""
             width={72}
             height={67}

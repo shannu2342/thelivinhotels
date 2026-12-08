@@ -1,8 +1,54 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "hotel-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"], "port": 5173 },
-    { "name": "hotel-preview", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--strictPort"], "port": 4173 },
-    { "name": "hotel-mirror", "runtimeExecutable": "node", "runtimeArgs": ["mirror/server.mjs"], "port": 4174, "env": { "PORT": "4174" } }
+    {
+      "name": "hotel-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "hotel-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "preview",
+        "--",
+        "--strictPort"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "hotel-mirror",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "mirror/server.mjs"
+      ],
+      "port": 4174,
+      "env": {
+        "PORT": "4174"
+      }
+    },
+    {
+      "name": "hotel-pages-preview",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "BASE_PATH=/thelivinhotels/",
+        "npx",
+        "vite",
+        "preview",
+        "--port",
+        "4175",
+        "--strictPort"
+      ],
+      "port": 4175
+    }
   ]
 }

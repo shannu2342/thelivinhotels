@@ -1,4 +1,5 @@
 import type { ImgHTMLAttributes } from "react";
+import { asset } from "../lib/asset";
 
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & {
   src: string;
@@ -8,11 +9,11 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> & {
 
 /** Serves the .webp sibling of every .jpg, falling back to the jpg. */
 export function SiteImage({ src, alt, priority = false, className, width, height, ...rest }: Props) {
-  const webp = src.replace(/\.jpe?g$/i, ".webp");
+  const webp = asset(src).replace(/\.jpe?g$/i, ".webp");
   const isJpeg = /\.jpe?g$/i.test(src);
   const img = (
     <img
-      src={src}
+      src={asset(src)}
       alt={alt}
       width={width}
       height={height}

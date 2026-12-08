@@ -1,4 +1,5 @@
 import { Reveal } from "../Reveal";
+import { asset } from "../../lib/asset";
 
 type Logo = { src: string; alt: string; width: number; height: number };
 
@@ -36,7 +37,7 @@ const partnerLogos: Logo[] = [
 function PartnerLogo({ logo }: { logo: Logo }) {
   return (
     <img
-      src={logo.src}
+      src={asset(logo.src)}
       alt={logo.alt}
       width={logo.width}
       height={logo.height}
@@ -62,7 +63,7 @@ export function Partners() {
             {otaLogos.map((logo) => (
               <img
                 key={logo.alt}
-                src={logo.src}
+                src={asset(logo.src)}
                 alt={logo.alt}
                 width={logo.width}
                 height={logo.height}

@@ -18,6 +18,8 @@ const PROJECT_ID: string | undefined = undefined;
 const SITE_ID = "thelivinhotels.com";
 const ENDPOINT = "/api/site-analytics/collect";
 const EXCLUDED_PATHS = ["/admin"];
+// Static hosts such as GitHub Pages have no endpoint to receive events: build with VITE_ANALYTICS=off there.
+const ENABLED = import.meta.env.VITE_ANALYTICS !== "off";
 
 let sessionId: string | null = null;
 let queue: AnalyticsEvent[] = [];
@@ -107,6 +109,7 @@ function track(name: string, props?: Record<string, unknown>, path?: string) {
 }
 
 export function trackPageView(path?: string) {
+  if (!ENABLED) return;
   const p = path ?? currentPath();
   if (isExcluded(p)) return;
   if (!lastPath) lastPath = readLastPath();
@@ -182,7 +185,7 @@ function bindListeners() {
 
 export function initAnalytics() {
   try {
-    if (typeof window === "undefined" || initialised) return;
+    if (!ENABLED || typeof window === "undefined" || initialised) return;
     initialised = true;
     getSessionId();
     bindListeners();

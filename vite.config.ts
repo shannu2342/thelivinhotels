@@ -28,6 +28,8 @@ function analyticsEndpoint(): Plugin {
 }
 
 export default defineConfig({
+  // "/" for the real domain; GitHub Pages builds set BASE_PATH=/thelivinhotels/.
+  base: process.env.BASE_PATH || "/",
   plugins: [react(), tailwindcss(), analyticsEndpoint()],
   build: {
     rollupOptions: {
