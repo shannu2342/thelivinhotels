@@ -40,9 +40,16 @@ Photos: each `.jpg` in `public/images/` has a `.webp` twin that browsers load fi
 
 `/`, `/about`, `/the-experience`, `/locations`, `/locations/:slug` (3 hotels), `/room-formats`, `/room-formats/:slug` (2 room types), `/enquiries/corporate-bookings`, `/enquiries/group-bookings`, `/contact`, `/terms-of-service`, and a 404 page.
 
+## Files outside the pages
+
+- `public/llms.txt`, `public/llms-full.txt`: plain-text summaries for AI search engines (ChatGPT, Claude, Perplexity). Update them when hotels, rooms, prices or policies change.
+- `public/robots.txt`, `public/sitemap.xml`: search-engine files.
+- `public/brand/`: every logo colour variant (green, taupe, white), including ones no page uses yet.
+- `vercel.json`: client-side routing, and one-year caching for `/assets`, `/images` and `/fonts`, as on the live deployment.
+
 ## Analytics
 
-`src/lib/analytics.ts` sends page views, web vitals and errors to `/api/site-analytics/collect`. That endpoint is a serverless function on the live deployment and is not part of this repo; without it the beacons fail silently.
+`src/lib/analytics.ts` sends page views, web vitals and errors to `/api/site-analytics/collect`. `api/site-analytics/collect.ts` is the Vercel function behind it. It answers exactly like the live one (POST → 204, GET → 405). Where the live function stored the events can't be seen from outside, so this one accepts and discards them; add storage there if you want the data. `npm run dev` and `npm run preview` answer the same way locally.
 
 ## `mirror/`
 
