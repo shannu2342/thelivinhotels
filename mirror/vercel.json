@@ -1,0 +1,4 @@
+{
+  "outputDirectory": "public",
+  "rewrites": [{ "source": "/((?!api/|assets/|images/|brand/|fonts/|ota/|partners/).*)", "destination": "/index.html" }]
+}

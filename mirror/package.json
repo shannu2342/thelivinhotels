@@ -1,0 +1,11 @@
+{
+  "name": "thelivinhotels-clone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exact mirror of https://thelivinhotels.vercel.app (built output, all pages and assets).",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

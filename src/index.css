@@ -1,0 +1,245 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../src";
+/* Present in the live stylesheet although no component uses it. */
+@source inline("static");
+
+@theme {
+  --color-cream: #f7f4ec;
+  --color-forest: #113436;
+  --color-forest-deep: #0b2426;
+  --color-gold: #b99a5b;
+  --color-gold-light: #d4bc85;
+  --color-taupe: #dfd8c3;
+  --color-taupe-light: #efeadd;
+  --color-midnight: #1b2c59;
+
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant", Georgia, serif;
+
+  --text-base--line-height: 1.5;
+  --text-3xl--line-height: 1.2;
+}
+
+@font-face {
+  font-family: "Cormorant";
+  src: url("/fonts/Cormorant-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url("/fonts/Cormorant-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url("/fonts/Cormorant-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url("/fonts/Cormorant-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/OpenSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-forest);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Keep anchor targets clear of the fixed header. */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Prevent iOS zoom on focus. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.eyebrow {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Scroll reveal (see components/Reveal.tsx) */
+.reveal.reveal-armed {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(20px);
+}
+.reveal.reveal-armed.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal.reveal-armed {
+    opacity: 1;
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Partner logo marquee */
+@keyframes marquee {
+  0% {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-50%);
+  }
+}
+.marquee-track {
+  animation: 42s linear infinite marquee;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* FAQ accordion */
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+details.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* Enquiry forms */
+.enquiry-form-card {
+  background: var(--color-taupe-light);
+  border: 1px solid color-mix(in srgb, var(--color-taupe) 35%, transparent);
+  box-shadow:
+    0 4px 6px -1px #1134360f,
+    0 10px 24px -4px #11343614;
+}
+.enquiry-form-label {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: block;
+}
+.enquiry-form-field {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--color-taupe) 45%, transparent);
+  background: var(--color-cream);
+  color: var(--color-forest);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  transition: border-color 0.2s;
+}
+.enquiry-form-field::placeholder {
+  color: color-mix(in srgb, var(--color-forest) 40%, transparent);
+}
+.enquiry-form-field:focus {
+  border-color: var(--color-gold);
+  outline: none;
+}
+.enquiry-form-field.resize-none {
+  resize: none;
+}
+.enquiry-form-submit {
+  background: var(--color-forest);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  width: 100%;
+  color: var(--color-cream);
+  padding: 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+.enquiry-form-submit:hover {
+  background: var(--color-forest-deep);
+}
+.enquiry-form-submit:focus {
+  outline: none;
+}
+
+/* Hero image scrims */
+.hero-scrim {
+  background-image:
+    radial-gradient(105% 92% at 24% 54%, #000000ad, #00000070 32%, #0000002e 52%, #0000000a 68%, #0000 82%),
+    linear-gradient(#00000052, #0000 20%),
+    linear-gradient(#0000 74%, #00000061);
+}
+@media (min-width: 640px) {
+  .hero-scrim {
+    background-image:
+      radial-gradient(95% 88% at 20% 52%, #0000009e, #00000061 34%, #00000024 54%, #00000008 70%, #0000 84%),
+      linear-gradient(#00000047, #0000 18%),
+      linear-gradient(#0000 76%, #00000057);
+  }
+}
+@media (min-width: 1024px) {
+  .hero-scrim {
+    background-image:
+      radial-gradient(72% 95% at 16%, #00000094, #00000057 36%, #0000001f 56%, #00000005, #0000 88%),
+      linear-gradient(#0000003d, #0000 16%),
+      linear-gradient(#0000 78%, #0000004d);
+  }
+}
+.hero-scrim-centered {
+  background-image:
+    linear-gradient(#0b2426c7, #0b24266b 38%, #0b242661 62%, #0b2426b8),
+    linear-gradient(#0000 64%, #0000002e, #0000008c);
+}
